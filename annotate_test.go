@@ -898,7 +898,7 @@ func TestRender_FilterMixedOverrides(t *testing.T) {
 func TestRender_SourceStyle(t *testing.T) {
 	styler := func(src string) string {
 		var lines []string
-		for _, line := range strings.Split(src, "\n") {
+		for line := range strings.SplitSeq(src, "\n") {
 			lines = append(lines, "\033[32m"+line+"\033[0m")
 		}
 		return strings.Join(lines, "\n")
@@ -917,7 +917,7 @@ func TestRender_SourceStyle(t *testing.T) {
 func TestRender_SourceStyle_MultiLine(t *testing.T) {
 	styler := func(src string) string {
 		var lines []string
-		for _, line := range strings.Split(src, "\n") {
+		for line := range strings.SplitSeq(src, "\n") {
 			lines = append(lines, "\033[33m"+line+"\033[0m")
 		}
 		return strings.Join(lines, "\n")
@@ -1016,7 +1016,7 @@ func TestRender_SourceStyle_TabExpansion(t *testing.T) {
 func TestRender_SourceStyle_WithContext(t *testing.T) {
 	styler := func(src string) string {
 		var lines []string
-		for _, line := range strings.Split(src, "\n") {
+		for line := range strings.SplitSeq(src, "\n") {
 			lines = append(lines, "\033[32m"+line+"\033[0m")
 		}
 		return strings.Join(lines, "\n")
@@ -1042,7 +1042,7 @@ func TestRender_SourceStyle_WithContext(t *testing.T) {
 func TestRender_SourceStyle_MultiLineSpan(t *testing.T) {
 	styler := func(src string) string {
 		var lines []string
-		for _, line := range strings.Split(src, "\n") {
+		for line := range strings.SplitSeq(src, "\n") {
 			lines = append(lines, "\033[33m"+line+"\033[0m")
 		}
 		return strings.Join(lines, "\n")
