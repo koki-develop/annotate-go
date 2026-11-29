@@ -24,7 +24,15 @@ go test -run TestRender_SpecExample -v
 
 # Lint
 golangci-lint run
+
+# Formatting, reported rather than applied
+gofmt -l .
+
+# Modern Go idioms, reported rather than applied
+go fix -diff ./...
 ```
+
+CI (`.github/workflows/ci.yml`) runs the tests, golangci-lint, the gofmt check and `go fix -diff` on pull requests and on pushes to `main`; `.github/workflows/ghasec.yml` runs ghasec on the workflows. Dependencies are updated by Renovate (`renovate.json`).
 
 ## Architecture
 
